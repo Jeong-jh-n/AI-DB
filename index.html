@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="정재훈 · 멘탈헬스 UX 리서처를 꿈꾸는 기획자/개발자">
+<style>[hidden]{display:none!important}</style>
+<title>정재훈 멘탈헬스 UX</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a student's future-expert page, paged like a calm deck
+   IDEA a UX research journey map of a mental health app user: an emotion curve with sticky-note quotes
+   PICTURE the journey map on page 1; each later page is one idea at a time, paged left-right
+   COLOUR pale lavender ground, deep ink, violet lead, mint for recovery, coral for friction
+   TYPE IBM Plex Sans KR (700 display, 400 text) + Space Grotesk numbers
+   LAYOUT one full-height page at a time, moved up/down; inside a page, slides move left/right; phone: same, page scrolls inside if taller */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2fb,#15132a);--ink:light-dark(#1e1b3a,#ecebff);--soft:light-dark(#5d5a7a,#a9a6c9);--card:light-dark(#ffffff,#1f1c3b);--line:light-dark(#dcd8f0,#34305a);--vio:light-dark(#5b4bd6,#9d91ff);--vio2:light-dark(#ece9ff,#2a2552);--mint:light-dark(#1f9e7a,#4fd6ae);--mint2:light-dark(#dff6ee,#173d33);--coral:light-dark(#e2553f,#ff8a76);--coral2:light-dark(#ffe6e1,#47231d);--note:light-dark(#fff4c2,#4a4120)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'IBM Plex Sans KR',system-ui,sans-serif;word-break:keep-all}
+.top{position:fixed;left:0;right:0;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:14px;height:56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.me{font-weight:700;white-space:nowrap}.where{color:var(--soft);font-size:14px;white-space:nowrap}
+.prog{flex:1;display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.bar{width:min(220px,30vw);height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--vio);transition:width .5s}
+/* post-its */
+.pcount{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);font:700 14px 'Space Grotesk','IBM Plex Sans KR',sans-serif;color:var(--vio)}
+.pcount:focus-visible,.pin:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.pdots{display:flex;gap:4px}.pdots i{width:12px;height:12px;border-radius:2px;background:var(--line);rotate:-6deg}.pdots i.on{background:#f5c84b}
+.pin-slot{position:absolute;z-index:3;top:-18px;right:18px}
+.slide{position:relative}.slide .pin-slot{top:14px;right:14px}
+.map{position:relative}.page>.in{position:relative}.page>.in>.pin-slot{top:-44px;right:0}
+.pin{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:2px;width:168px;padding:12px 12px 10px;background:#ffe27a;color:#3a3000;border-radius:2px 2px 14px 2px;rotate:var(--r,-3deg);box-shadow:0 6px 14px rgba(60,40,0,.18);font-size:13px;line-height:1.45;transition:rotate .2s,translate .2s}
+.pin:hover{rotate:0deg;translate:0 -3px}
+.pin::before{content:"";position:absolute;left:50%;top:-7px;width:44px;height:14px;translate:-50% 0;background:rgba(255,255,255,.55);rotate:-2deg}
+.pin b{font-size:15px}.pin em{font-style:normal;font-size:12px;font-weight:700;color:#7a5d00;margin-top:4px}
+.pin.got{background:#e9e3c4;color:#5b5640;box-shadow:0 2px 6px rgba(60,40,0,.12)}.pin.got em{color:var(--mint)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.slot{min-height:120px;border:2px dashed var(--line);border-radius:4px 4px 16px 4px;padding:16px;display:grid;align-content:start;gap:4px;color:var(--soft);font-size:14px}
+.slot b{font-size:18px}
+.slot.got{border:none;background:#ffe27a;color:#3a3000;rotate:var(--r);box-shadow:0 6px 14px rgba(60,40,0,.15);font-size:15px}
+.board.done{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.chk{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:12px;border-radius:12px;cursor:pointer;font-size:16px}
+.chk:hover{background:var(--vio2)}.chk input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--vio)}
+.chk b{display:block;color:var(--vio)}
+.chk input:checked+span{color:var(--soft);text-decoration:line-through}
+.toast{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));translate:-50% 20px;z-index:30;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s;white-space:nowrap}
+.toast.on{opacity:1;translate:-50% 0}
+@media(max-width:900px){.pin-slot,.slide .pin-slot,.page>.in>.pin-slot{position:relative;top:auto;right:auto;display:block;margin:10px 0 14px}.board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.board.done{grid-template-columns:minmax(0,1fr)}.toast{white-space:normal;max-width:90vw;text-align:center}}
+.xp{font:700 14px 'Space Grotesk','IBM Plex Sans KR',sans-serif;color:var(--vio);white-space:nowrap}
+#deck{position:fixed;left:0;right:0;bottom:0;top:calc(57px + env(safe-area-inset-top,0px));overflow:hidden}
+#vtrack{height:100%;transition:transform .8s cubic-bezier(.65,0,.25,1)}
+.page{height:100%;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(20px,4vh,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(calc(5vw + 40px),56px,env(safe-area-inset-right,0px))}
+.page>.in{width:100%;max-width:1180px;margin:0 auto}
+.vnav{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:50%;translate:0 -50%;z-index:9;display:grid;gap:10px}
+.vnav button{all:unset;cursor:pointer;width:12px;height:12px;border-radius:50%;background:var(--line);position:relative;transition:transform .3s,background .3s}
+.vnav button.on{background:var(--vio);transform:scale(1.35)}
+.vnav button span{position:absolute;right:22px;top:50%;translate:0 -50%;font-size:13px;white-space:nowrap;color:var(--soft);opacity:0;transition:opacity .2s;pointer-events:none}
+.vnav button:hover span,.vnav button:focus-visible span{opacity:1}
+.vnav button:focus-visible,.arw:focus-visible,.btn:focus-visible,.down:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.down{all:unset;position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:9;cursor:pointer;font-size:13px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px}
+.down b{font-size:18px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.tag{display:inline-block;font:700 13px 'Space Grotesk','IBM Plex Sans KR',sans-serif;color:var(--vio);margin-bottom:6px}
+h1{margin:0;font-size:clamp(36px,4.4vw,56px);line-height:1.08;letter-spacing:-.02em;font-weight:700}
+h1 span{display:block;color:var(--vio)}
+h2.sec{margin:0;font-size:clamp(26px,2.8vw,36px);line-height:1.2;letter-spacing:-.02em}
+.sub{margin:6px 0 0;color:var(--soft);max-width:42em}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.who{color:var(--soft);font-size:15px;margin:0 0 10px}
+.lead{font-size:clamp(17px,1.4vw,20px);margin:18px 0 0;max-width:30em}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;border:2px solid var(--vio);color:var(--vio);background:transparent;cursor:pointer;font:inherit;font-weight:700;text-decoration:none}
+.btn.solid{background:var(--vio);color:#fff}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.map{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 10px;margin:0}
+.map h2{margin:0;font-size:15px}.map p{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.fig{position:relative;height:clamp(280px,40vh,400px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:'IBM Plex Sans KR',sans-serif}
+.hp{margin-top:clamp(16px,3vh,28px)}
+.hview{margin:0}
+.hview{overflow:hidden;border-radius:20px}
+.htrack{display:flex;transition:transform .55s cubic-bezier(.65,0,.25,1)}
+.hs{flex:0 0 100%;min-width:0;padding:2px}
+.hp{position:relative}
+.arw{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 16px;border-radius:23px;border:2px solid var(--vio);background:var(--card);color:var(--vio);font:700 15px 'Space Grotesk','IBM Plex Sans KR',sans-serif;white-space:nowrap;transition:opacity .3s}
+.arw[disabled]{opacity:0;pointer-events:none}
+.arw small{font-size:12px;font-weight:500;color:var(--soft)}
+.slide{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3.4vw,44px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3.4vw,48px);align-items:center;min-height:clamp(300px,46vh,440px)}
+.slide .big{font:700 clamp(56px,7vw,96px)/1 'Space Grotesk','IBM Plex Sans KR',sans-serif;color:var(--vio);letter-spacing:-.03em}
+.slide h3{margin:0 0 10px;font-size:clamp(22px,2.2vw,30px);line-height:1.3}
+.slide p{margin:0 0 10px;font-size:clamp(16px,1.2vw,18px)}
+.src{font-size:13.5px!important;color:var(--soft);margin-top:14px!important}
+.venn{max-width:420px;width:100%;margin:0 auto}
+.venn svg{width:100%;height:auto;display:block}
+.quote{background:var(--note);border-radius:4px 16px 16px 16px;padding:22px 24px;font-size:clamp(19px,1.8vw,24px);font-weight:500;color:#2a2540;rotate:-1deg;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.quote small{display:block;font-size:13px;font-weight:400;color:#6b6585;margin-top:8px}
+.ans b.k{display:inline-block;font-size:13px;color:var(--mint);background:var(--mint2);padding:2px 10px;border-radius:999px;margin-bottom:10px}
+.pathline{display:flex;gap:6px;margin-bottom:18px}
+.pathline i{flex:1;height:6px;border-radius:3px;background:var(--line)}.pathline i.d{background:var(--vio)}.pathline i.c{background:var(--vio);opacity:.5}
+.lvl{display:grid;place-items:center;aspect-ratio:1;max-width:220px;width:70%;margin:0 auto;border-radius:50%;border:6px solid var(--line);text-align:center}
+.lvl.done{border-color:var(--vio);background:var(--vio2)}.lvl.now{border-color:var(--vio);box-shadow:0 0 0 12px var(--vio2)}.lvl.goal{border-color:var(--mint);background:var(--mint2)}
+.lvl b{display:block;font:700 clamp(40px,5vw,64px)/1 'Space Grotesk',sans-serif;color:var(--vio)}.lvl.goal b{color:var(--mint)}
+.lvl span{font-size:14px;color:var(--soft)}
+.st{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:10px}
+.st.d{background:var(--vio2);color:var(--vio)}.st.n{background:var(--coral2);color:var(--coral)}.st.g{background:var(--mint2);color:var(--mint)}.st.x{background:var(--line);color:var(--soft)}
+.slide ul{margin:6px 0 0;padding-left:1.1em;font-size:clamp(15px,1.1vw,17px)}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.work .kind{font-size:13px;color:var(--soft)}.work h3{margin:0;font-size:21px}.work p{margin:0;font-size:15px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--vio2);color:var(--vio);font-weight:500}
+.work a{color:var(--vio);font-weight:700;font-size:14px}
+.endgrid{margin-top:22px;max-width:62em}
+.refs{margin:0;padding-left:1.2em;display:grid;gap:8px;font-size:14.5px}
+.refs a{color:var(--vio)}
+.foot{margin-top:24px;color:var(--soft);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+@media(prefers-reduced-motion:reduce){#vtrack,.htrack,.bar i{transition:none!important}.down b{animation:none}}
+.hp .ctl{display:flex;justify-content:space-between;margin-top:14px}
+.hp .arw[disabled]{opacity:.3;visibility:hidden}
+@media(max-width:900px){.hero,.slide,.endgrid{grid-template-columns:minmax(0,1fr)}.works{grid-template-columns:minmax(0,1fr)}.page{justify-content:flex-start;padding-right:max(44px,env(safe-area-inset-right,0px))}.slide{min-height:0}.where{display:none}.venn{max-width:300px}.lvl{width:46%;max-width:150px}}
+@media(max-width:600px){.down{display:none}.bar{width:22vw}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="in"><span class="me">정재훈</span><span class="where" id="where">소개</span><div class="prog"><button class="pcount" id="pcount" aria-label="포스트잇 모음 보기"><span class="pdots" id="pdots"></span><b id="pc">0/6</b></button></div></div></div>
+<nav class="vnav" id="vnav" aria-label="페이지"></nav>
+
+<main id="deck"><div id="vtrack">
+
+<section class="page" data-name="소개"><div class="in hero">
+ <div>
+  <p class="who">한림대학교 디지털인문예술전공 · 기획자/개발자</p>
+  <h1>정재훈<span>멘탈헬스 UX 리서처</span></h1>
+  <p class="lead">사람이 마음 돌봄을 <b>왜 멈추는지</b> 찾고, 다시 이어지게 설계하는 전문가를 꿈꿉니다.</p>
+  <div class="cta"><button class="btn solid" data-go="1">시작하기 ↓</button><button class="btn" data-go="3">작업 보기</button></div>
+ </div>
+ <figure class="map"><span class="pin-slot" data-k="0"></span><h2>여정 지도 · 마음 관리 앱 사용자 A의 2주</h2><p>가상 예시 · 기분과 사용 시간, 그 사이의 목소리</p><div class="fig" id="journey"></div></figure>
+</div></section>
+
+<section class="page" data-name="관점"><div class="in">
+ <span class="tag">관점</span><h2 class="sec">두 분야가 만나는 자리</h2>
+ <div class="hp"><div class="hview"><div class="htrack">
+  <div class="hs"><div class="slide">
+   <div class="venn"><svg viewBox="0 0 320 200" role="img" aria-label="멘탈헬스케어와 UX 리서치가 겹치는 자리"><circle cx="120" cy="100" r="88" fill="var(--mint)" opacity=".18" stroke="var(--mint)" stroke-width="2"/><circle cx="200" cy="100" r="88" fill="var(--vio)" opacity=".16" stroke="var(--vio)" stroke-width="2"/><text x="76" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="var(--mint)">멘탈헬스케어</text><text x="246" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="var(--vio)">UX 리서치</text><text x="160" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">멈춤을</text><text x="160" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">찾고 잇기</text></svg></div>
+   <div><h3>꾸준함이 효과를 만든다</h3><p>마음 관리 서비스는 한 번 쓰고 끝나지 않습니다. 꾸준히 써야 효과가 나고, 그래서 <b>어디서 멈추는지</b>가 가장 중요한 질문이 됩니다.</p><p>그 질문에 답하는 일이 UX 리서치입니다. 옆으로 넘기며 근거를 보세요.</p></div>
+  </div></div>
+  <div class="hs"><div class="slide"><div class="big">43%</div><div><h3>멈춤</h3><p>앱 기반 치료는 열에 넷이 중간에 그만둡니다.</p><p>기능이 좋아도 경험이 불편하면 끝까지 가지 못합니다. 이탈을 줄이는 일은 곧 효과를 지키는 일입니다.</p><p class="src">Meyerowitz-Katz 외 (2020), JMIR 22(9)</p></div></div></div>
+  <div class="hs"><div class="slide"><span class="pin-slot" data-k="1"></span><div class="big">가볍게</div><div><h3>진입</h3><p>Z세대 대학생 대상 연구에서, 복잡한 임상적 접근보다 <b>가볍고 부담 없는 경험</b>이 마음 관리의 진입 장벽을 낮췄습니다.</p><p>기존 앱만으로는 망설이던 사용자도 즉각적 정서 해소 같은 기능이 생기자 사용 의향이 올랐습니다.</p><p class="src">고은희 (2025), 커뮤니케이션디자인학연구 91</p></div></div></div>
+  <div class="hs"><div class="slide"><div class="big">사람</div><div><h3>검증</h3><p>한 디지털 헬스 기업이 AI로 사용자 참여를 예측해 보니, 실제 행동과 크게 달랐습니다.</p><p>AI는 패턴을 빠르게 보여 주지만 사람의 미묘한 이유는 놓칩니다. <b>AI는 돕고, 판단은 사람에게서 듣습니다.</b></p><p class="src">한국보건산업진흥원, 글로벌바이오헬스산업동향 542호 (2025)</p></div></div></div>
+ </div></div></div>
+</div></section>
+
+<section class="page" data-name="목소리"><div class="in">
+ <span class="tag">목소리</span><h2 class="sec">리서처라면 이렇게 듣습니다</h2><p class="sub">마음 관리 앱 사용자의 목소리 다섯 개와, 그에 대한 리서처의 접근. 목소리는 모두 가상 예시입니다.</p>
+ <div class="hp"><div class="hview"><div class="htrack" id="voices"></div></div></div>
+</div></section>
+
+<section class="page" data-name="작업"><div class="in">
+ <span class="tag">작업</span><span class="pin-slot" data-k="3"></span><h2 class="sec">지금까지 해 온 일</h2><p class="sub">기획하고, 만들고, 사람에게 확인했습니다.</p>
+ <div class="works">
+  <article class="work"><span class="kind">기획 · 운영 중</span><h3>진로 미니앱</h3><p>중고등학생이 게임처럼 자신을 탐색하는 토스 미니앱. 점수나 진단 없이, 청소년에게 <b>하지 말아야 할 말</b>부터 정하고 설계했습니다.</p><div class="chips"><span class="chip">토스 미니앱</span><span class="chip">AI 캐릭터</span><span class="chip">출시</span></div></article>
+  <article class="work"><span class="kind">팀 프로젝트 · 사례</span><h3>이탈방지턱</h3><p>디지털 치료제 사용이 끊기는 신호를 의료진에게 먼저 알리는 서비스. 가상 퍼소나로 사용성 평가를 반복했습니다.</p><div class="chips"><span class="chip">DB 설계</span><span class="chip">사용성 평가</span></div><a href="https://rumble-strip.vercel.app">프로토타입 보기 →</a></article>
+  <article class="work"><span class="kind">UX 리서치</span><h3>금융 앱 사용성 조사</h3><p>자주 쓰는 기능을 직접 찾아가며 경로와 클릭 수, 그때 떠오른 말을 기록해 막히는 지점을 찾았습니다.</p><div class="chips"><span class="chip">과업 분석</span><span class="chip">사용자 발화</span></div></article>
+ </div>
+</div></section>
+
+<section class="page" data-name="로드맵"><div class="in">
+ <span class="tag">로드맵</span><h2 class="sec">다음 레벨로</h2><p class="sub">기획과 개발에서 출발해, 마음을 다루는 리서처로.</p>
+ <div class="hp"><div class="hview"><div class="htrack" id="road"></div></div></div>
+</div></section>
+
+<section class="page" data-name="근거"><div class="in">
+ <span class="tag">근거</span><span class="pin-slot" data-k="5"></span><h2 class="sec">참고한 자료</h2>
+ <div class="endgrid">
+  <ol class="refs">
+   <li>고은희 (2025). 정신건강 앱의 사용자경험(UX) 개선을 위한 솔루션 도출: Z세대 대학생의 정신건강을 중심으로. 커뮤니케이션디자인학연구, 91. <a href="https://doi.org/10.25111/jcd.2025.91.02">doi</a></li>
+   <li>정승진, 이현주. 멘탈 헬스케어 챗봇의 시각적 제시와 사용자 경험. 연세대학교 생활디자인학과.</li>
+   <li>한국보건산업진흥원 (2025.3.10). 글로벌바이오헬스산업동향 542호.</li>
+   <li>Meyerowitz-Katz, G. 외 (2020). Rates of Attrition and Dropout in App-Based Interventions for Chronic Disease. JMIR, 22(9), e20283. <a href="https://www.jmir.org/2020/9/e20283">링크</a></li>
+   <li>슈퍼플래닝. LG유플러스 헬스케어 UX 리뉴얼 사례. <a href="https://www.superplanning.co.kr/ux-blog/lguplus-healthcare-ux-renewal-case-study/">링크</a></li>
+   <li>팀인터페이스. 헬스케어 AI UX 사례. <a href="https://www.teaminterface.com/insight/healthcare-ai-ux-case/">링크</a></li>
+  </ol>
+ </div>
+ <div class="foot"><span>정재훈 · 한림대학교 디지털인문예술전공</span><span>AI(Claude)와 함께 기획·제작하고 Vercel로 배포했습니다.</span></div>
+</div></section>
+
+<section class="page" data-name="모음"><div class="in">
+ <span class="tag">모음</span><h2 class="sec" id="bTitle">포스트잇을 모아 주세요</h2><p class="sub" id="bSub"></p>
+ <div class="board" id="board"></div><div class="cta" id="bAct"></div>
+</div></section>
+
+</div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="down" id="down" aria-label="다음 페이지"><span>다음</span><b>↓</b></button>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const V=[
+['기분 기록하라는 알림이 오면 오히려 더 불안해져요.','사용자 B · 대학생','통제권을 돌려준다','알림 시간과 빈도를 사용자가 직접 정하게 하고, 왜 불안한지는 인터뷰로 확인합니다. 불안은 줄이되 필요한 신호는 놓치지 않아야 합니다.','팀인터페이스, 헬스케어 AI UX 사례'],
+['처음에 질문이 너무 많아서 그냥 껐어요.','사용자 C · 직장인','묻는 이유를 보여 준다','첫 입력은 맞춤 추천의 근거입니다. 질문을 줄이고, 이 정보를 왜 묻는지와 얻는 이득을 함께 보여 주면 부담이 줄어듭니다.','슈퍼플래닝, LG유플러스 헬스케어 UX 리뉴얼'],
+['포인트 모으려고 하다가 지쳐서 그만뒀어요.','사용자 D · 대학원생','보상보다 시작을 쉽게','리워드만으로는 기록이 이어지지 않습니다. 추천을 따라 바로 시작하는 하루 1분짜리 가벼운 루틴이 더 오래 갑니다.','슈퍼플래닝 · 고은희 (2025)'],
+['챗봇이 너무 사람 같아서 오히려 불편했어요.','사용자 E · 보호자','짐작하지 않고 비교한다','챗봇의 캐릭터와 말투 같은 시각적 제시는 친밀감에도, 불편함에도 영향을 줍니다. 여러 안을 만들어 사용자 테스트로 비교합니다.','정승진·이현주, 멘탈 헬스케어 챗봇의 시각적 제시'],
+['AI가 예측한 사용 패턴대로 우선순위를 정하면 되지 않나요?','팀 동료','예측은 가설로','AI 예측은 빠른 초안으로 쓰고, 실제 사용자 인터뷰와 사용성 평가로 검증합니다. 예측과 실제 행동이 크게 달랐던 사례가 있습니다.','글로벌바이오헬스산업동향 542호']];
+$('voices').innerHTML=V.map(([q,w,k,a,s],i)=>`<div class="hs"><div class="slide">${i===0?'<span class="pin-slot" data-k="2"></span>':''}<div class="quote">“${esc(q)}”<small>${esc(w)} · 가상 예시</small></div><div class="ans"><b class="k">리서처라면</b><h3>${esc(k)}</h3><p>${esc(a)}</p><p class="src">${esc(s)}</p></div></div></div>`).join('');
+const RD=[
+['기획','done','d','완료','서비스 흐름과 화면을 설계합니다',['진로 미니앱 기획과 출시','이탈방지턱 서비스 기획','사용자에게 하지 말아야 할 말부터 정의']],
+['개발','done','d','완료','AI와 함께 DB와 웹을 만들어 배포합니다',['Supabase로 DB와 인증 구성','Vercel로 웹 배포','AI와 함께 프로토타입 제작']],
+['리서치','now','n','지금','사람에게 직접 묻고, 들은 것을 정리합니다',['가상 퍼소나 사용성 평가 반복','다음: 실제 사용자 인터뷰','다음: 개방·축 코딩으로 인사이트 정리']],
+['도메인','','x','다음','마음을 다루는 데 필요한 지식을 쌓습니다',['정신건강 척도(PHQ-9, GAD-7) 이해','연구 윤리와 동의 절차','위기 상황 안내 기준']],
+['전문가','goal','g','목표','멘탈헬스 UX 리서처',['사람이 멈추는 이유를 찾고','다시 이어지게 설계하며','AI는 돕고 판단은 사람에게서 듣는 리서처']]];
+$('road').innerHTML=RD.map(([t,c,sc,st,h,li],i)=>`<div class="hs"><div class="slide">${i===3?'<span class="pin-slot" data-k="4"></span>':''}<div><div class="pathline">${RD.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div><div class="lvl ${c}"><div><b>${i+1}</b><span>${t}</span></div></div></div><div><span class="st ${sc}">${st}</span><h3>${esc(h)}</h3><ul>${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`).join('');
+const D=[{m:4,u:20},{m:4,u:25,n:'시작이 쉬워서 좋아요'},{m:3.5,u:15},{m:3,u:10},{m:2,u:5,n:'알림이 오히려 부담돼요',f:1},{m:1.6,u:0},{m:1.4,u:0,f:1},{m:2,u:3},{m:2.6,u:8,n:'알림 시간을 내가 정하니 편해요',r:1},{m:3,u:12},{m:3.3,u:15},{m:3.6,u:18},{m:3.8,u:20},{m:4.1,u:22,n:'다시 매일 열어요',r:1}];
+const box=$('journey');
+const draw=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W)return;const L=W<520?14:30,R=W<520?14:20,T=60,B=34,iw=W-L-R,ih=H-T-B;
+ const x=i=>L+iw*i/(D.length-1),y=m=>T+ih*(1-(m-1)/4),bh=u=>ih*0.38*u/25;
+ let bars='',pts='',dots='',notes='',ticks='';
+ D.forEach((d,i)=>{const bw=Math.max(6,iw/D.length*0.42);bars+=`<rect x="${x(i)-bw/2}" y="${T+ih-bh(d.u)}" width="${bw}" height="${bh(d.u)}" rx="3" fill="var(--vio2)"/>`;
+  pts+=`${i?'L':'M'}${x(i).toFixed(1)} ${y(d.m).toFixed(1)}`;
+  dots+=`<circle cx="${x(i)}" cy="${y(d.m)}" r="${d.n?6:4}" fill="${d.f?'var(--coral)':d.r?'var(--mint)':'var(--vio)'}" stroke="var(--card)" stroke-width="2"/>`;
+  if(W>=520||i%2===0)ticks+=`<text x="${x(i)}" y="${H-12}" font-size="12" fill="var(--soft)" text-anchor="middle">${i+1}일</text>`;});
+ const area=pts+`L${x(D.length-1)} ${T+ih}L${x(0)} ${T+ih}Z`,NW=W<520?118:150;
+ D.forEach((d,i)=>{if(!d.n)return;const up=d.m>2.5,nx=Math.min(Math.max(x(i)-NW/2,4),W-NW-4),ny=up?y(d.m)-58:y(d.m)+16,col=d.f?'var(--coral)':d.r?'var(--mint)':'var(--vio)';
+  notes+=`<line x1="${x(i)}" y1="${y(d.m)+(up?-6:6)}" x2="${x(i)}" y2="${up?ny+42:ny}" stroke="${col}" stroke-width="1.5"/><g transform="translate(${nx},${ny}) rotate(${i%2?-1.5:1.5} ${NW/2} 21)"><rect width="${NW}" height="42" rx="4" fill="var(--note)" stroke="${col}" stroke-width="1.5"/><foreignObject x="6" y="3" width="${NW-12}" height="38"><div xmlns="http://www.w3.org/1999/xhtml" style="font:500 ${W<520?11.5:12.5}px/1.35 'IBM Plex Sans KR',sans-serif;color:#2a2540;height:36px;display:flex;align-items:center">“${d.n}”</div></foreignObject></g>`;});
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="사용자 A의 2주 기분 곡선. 5일째 알림 부담으로 사용이 끊겼다가, 9일째 알림 시간을 직접 정하게 되자 다시 이어진다"><text x="${L}" y="${T-38}" font-size="12" fill="var(--soft)">— 기분  ▮ 사용 시간</text><line x1="${L}" x2="${L+iw}" y1="${T+ih}" y2="${T+ih}" stroke="var(--line)"/>${bars}<path d="${area}" fill="var(--vio)" opacity=".08"/><path d="${pts}" fill="none" stroke="var(--vio)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="ln"/>${dots}${notes}${ticks}</svg>`;
+ const ln=box.querySelector('.ln');if(ln&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!box.dataset.drawn){const len=ln.getTotalLength();ln.style.strokeDasharray=len;ln.style.strokeDashoffset=len;ln.getBoundingClientRect();ln.style.transition='stroke-dashoffset 1.6s ease';ln.style.strokeDashoffset=0;box.dataset.drawn=1}};
+const ro=new ResizeObserver(draw);ro.observe(box);
+const pages=[...document.querySelectorAll('.page')],seen=new Set();let TOTAL=0,cur=-1,sy0=0,hswipe=false;
+const visit=()=>{};
+const HP=new Map();
+pages.forEach((pg,pi)=>{const tr=pg.querySelector('.htrack');if(!tr){TOTAL++;return}const n=tr.children.length;TOTAL+=n;
+ const ctl=document.createElement('div');ctl.className='ctl';ctl.innerHTML=`<button class="arw l"></button><button class="arw r"></button>`;
+ tr.closest('.hp').appendChild(ctl);const [pv,nx]=ctl.querySelectorAll('.arw');
+ const st={i:0,set(i){this.i=Math.max(0,Math.min(n-1,i));tr.style.transform=`translateX(${-this.i*100}%)`;const b=this.i,a=n-1-this.i;pv.disabled=!b;nx.disabled=!a;pv.innerHTML=`← <span>${b}</span><small>장</small>`;nx.innerHTML=`<span>${a}</span><small>장</small> →`;pv.setAttribute('aria-label',`이전 ${b}장 남음`);nx.setAttribute('aria-label',`다음 ${a}장 남음`);[...tr.children].forEach((s,j)=>s.inert=j!==this.i);if(cur===pi)visit(pi+':'+this.i)}};
+ pv.onclick=()=>st.set(st.i-1);nx.onclick=()=>st.set(st.i+1);
+ let sx=null;tr.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy0=e.touches[0].clientY},{passive:true});
+ tr.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy0;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){st.set(st.i+(dx<0?1:-1));hswipe=true}},{passive:true});
+ HP.set(pi,st)});
+const vt=$('vtrack'),vnav=$('vnav');
+vnav.innerHTML=pages.map(p=>`<button aria-label="${p.dataset.name}"><span>${p.dataset.name}</span></button>`).join('');
+const vb=[...vnav.children];
+const show=i=>{i=Math.max(0,Math.min(pages.length-1,i));if(i===cur)return;cur=i;vt.style.transform=`translateY(${-i*100}%)`;pages.forEach((p,j)=>{p.inert=j!==i;p.setAttribute('aria-hidden',String(j!==i))});vb.forEach((b,j)=>b.classList.toggle('on',j===i));$('where').textContent=pages[i].dataset.name;$('down').hidden=i===pages.length-1;const h=HP.get(i);visit(h?i+':'+h.i:i+'')};
+vb.forEach((b,i)=>b.onclick=()=>show(i));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
+$('down').onclick=()=>show(cur+1);
+const scrollable=(el,d)=>{for(;el&&el!==document.body;el=el.parentElement){const cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+2&&(d>0?el.scrollTop+el.clientHeight<el.scrollHeight-2:el.scrollTop>0))return true}return false};
+let lock=false,stepAt=0,lastWheel=0,acc=0;
+const unlock=()=>{const t=Date.now();if(t-stepAt>1000&&t-lastWheel>220){lock=false;acc=0}else setTimeout(unlock,120)};
+const step=d=>{if(lock)return;lock=true;stepAt=Date.now();show(cur+d);setTimeout(unlock,1000)};
+$('deck').addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const d=Math.sign(e.deltaY);if(!d||scrollable(e.target,d))return;e.preventDefault();const t=Date.now();if(t-lastWheel>400)acc=0;lastWheel=t;if(lock)return;acc+=e.deltaMode===1?e.deltaY*40:e.deltaY;if(Math.abs(acc)>=70){acc=0;step(d)}},{passive:false});
+let ty=null,tt=null;$('deck').addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tt=e.target;hswipe=false},{passive:true});
+$('deck').addEventListener('touchend',e=>{if(ty===null)return;const dy=ty-e.changedTouches[0].clientY,d=Math.sign(dy);ty=null;if(hswipe)return;if(Math.abs(dy)>70&&!scrollable(tt,d))step(d)},{passive:true});
+document.addEventListener('keydown',e=>{const h=HP.get(cur);
+ if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault();step(1)}
+ else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();step(-1)}
+ else if(e.key==='ArrowRight'&&h){e.preventDefault();h.set(h.i+1)}
+ else if(e.key==='ArrowLeft'&&h){e.preventDefault();h.set(h.i-1)}});
+HP.forEach(h=>h.set(0));show(0);
+/* ---------- post-it collecting game ---------- */
+const N=[['멈춤','사용자가 어디서 멈추는지, 기록과 목소리를 함께 본다','소개 페이지 어딘가'],['시작','첫 화면에서 1분 안에 시작할 수 있게 만든다','관점 · 옆으로 넘겨 보세요'],['통제','알림 시간과 빈도는 사용자가 정하게 한다','목소리 페이지 어딘가'],['이유','정보를 묻기 전에, 왜 묻고 무엇을 얻는지 먼저 보여 준다','작업 페이지 어딘가'],['안전','힘든 순간 도움받을 곳을 늘 보이는 자리에 둔다','로드맵 · 옆으로 넘겨 보세요'],['검증','AI 예측은 가설로 두고, 확인은 실제 사용자에게 한다','근거 페이지 어딘가']];
+const KEY='mux-postits';let got=new Set();try{(JSON.parse(localStorage.getItem(KEY)||'[]')).forEach(k=>got.add(k))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...got]))}catch(e){}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
+const copy=txt=>navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt).then(()=>true,()=>false):Promise.resolve(false);
+const line=k=>`□ ${N[k][0]}: ${N[k][1]}`;
+const paintPins=()=>{document.querySelectorAll('.pin-slot').forEach(sl=>{const k=+sl.dataset.k,g=got.has(k);sl.innerHTML=`<button class="pin${g?' got':''}" style="--r:${k%2?3:-3}deg" data-k="${k}" aria-label="포스트잇 ${N[k][0]} ${g?'모음에 있음':'복사해서 모으기'}"><b>${N[k][0]}</b><span>${esc(N[k][1])}</span><em>${g?'✓ 모음에 담김':'복사해서 모으기'}</em></button>`});
+ $('pdots').innerHTML=N.map((_,k)=>`<i class="${got.has(k)?'on':''}"></i>`).join('');$('pc').textContent=`${got.size}/6`;paintBoard()};
+const paintBoard=()=>{const done=got.size===N.length;
+ $('bTitle').textContent=done?'완성! 마음 관리 서비스 리서치 체크리스트':'포스트잇을 모아 주세요';
+ $('bSub').textContent=done?'모은 포스트잇 6장이 한 장의 체크리스트가 됐어요. 마음 관리 서비스를 기획하거나 평가할 때 그대로 써 보세요.':`페이지 곳곳에 붙은 포스트잇을 눌러 모으면 쓸모 있는 한 장이 완성됩니다. 지금 ${got.size}/6`;
+ $('board').className='board'+(done?' done':'');
+ $('board').innerHTML=N.map(([t,x,h],k)=>got.has(k)?(done?`<label class="chk"><input type="checkbox" id="chk${k}"><span><b>${t}</b>${esc(x)}</span></label>`:`<div class="slot got" style="--r:${k%2?2:-2}deg"><b>${t}</b><span>${esc(x)}</span></div>`):`<div class="slot"><b>?</b><span>${esc(h)}</span></div>`).join('');
+ $('bAct').innerHTML=done?'<button class="btn solid" id="cpAll">체크리스트 전체 복사</button><button class="btn" id="reset">다시 숨기기</button>':(got.size?'<button class="btn" id="reset">처음부터 다시</button>':'');
+ const ca=$('cpAll');if(ca)ca.onclick=()=>copy('마음 관리 서비스 리서치 체크리스트\n'+N.map((_,k)=>line(k)).join('\n')).then(ok=>toast(ok?'체크리스트를 복사했어요':'복사가 막혀 있어요. 화면의 글을 직접 복사해 주세요'));
+ const rs=$('reset');if(rs)rs.onclick=()=>{got.clear();save();paintPins();toast('포스트잇을 다시 붙여 두었어요')}};
+document.addEventListener('click',e=>{const b=e.target.closest('.pin');if(b){const k=+b.dataset.k,had=got.has(k);got.add(k);save();copy(line(k)).then(ok=>{paintPins();toast((ok?'복사했어요 · ':'')+(had?`이미 모은 포스트잇이에요 (${got.size}/6)`:got.size===6?'6장을 다 모았어요! 모음 페이지를 열어 보세요':`포스트잇 ${got.size}/6 모음`))})}
+ if(e.target.closest('#pcount'))show(pages.length-1)});
+paintPins();
+}
+</script>
+
+</body>
+</html>
